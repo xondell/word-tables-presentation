@@ -17,5 +17,6 @@ let merged=0;function mergeStage(s){merged=s;let selected=s===1?' class="selecte
 mergeStage(0);function splitCell(on){document.getElementById('splitDemo').innerHTML=on?'<table><tr><th class="accent">Теория</th><th class="accent">Практика</th></tr><tr><td>5</td><td>4</td></tr></table>':'<table><tr><th colspan="2" class="accent">Баллы</th></tr><tr><td>5</td><td>4</td></tr></table>';document.getElementById('splitStatus').textContent=on?'Ячейка разделена. Заголовки новых ячеек заполнены.':'Одна общая ячейка над двумя столбцами.'}splitCell(false);
 function togglePanel(b){let s=b.closest('.slide');s.classList.toggle('fulltext');b.textContent=s.classList.contains('fulltext')?'Показать пояснение':'Скрыть пояснение'}
 function answer(b,n){let q=b.closest('.question'),ok=+q.dataset.correct===n;q.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',false));b.setAttribute('aria-pressed',true);q.querySelector('.feedback').textContent=ok?'Верно. '+['5 строк уроков + 1 строка шапки = 6 строк.','Соседние ячейки станут одной общей ячейкой.','Конструктор таблиц содержит параметры оформления.'][[...document.querySelectorAll('.question')].indexOf(q)]:'Попробуйте ещё раз.'}
+window.addEventListener('hashchange',()=>go((parseInt(location.hash.slice(1))||1)-1));
 go((parseInt(location.hash.slice(1))||1)-1);
 </script></body></html>
